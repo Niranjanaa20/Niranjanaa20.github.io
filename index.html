@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niranjana V S | AI & Data Science</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --orange: #c2501a;
+    --deep: #8f3208;
+    --cream: #f7efe2;
+    --sand: #e4d0ae;
+    --coal: #22201f;
+    --ink: #2a211c;
+    --muted: #74675c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font: 18px/1.65 "Newsreader", Georgia, serif;
+}
+
+h1, h2, h3, nav, .eyebrow, .meta {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    line-height: 1.12;
+}
+
+h2 {
+    font-size: clamp(2.1rem, 6vw, 4rem);
+    letter-spacing: -.035em;
+    margin: 0 0 1.5rem;
+}
+
+h3 {
+    font-size: 1.35rem;
+    margin: 0 0 .45rem;
+}
+
+p {
+    margin: .6rem 0 1rem;
+}
+
+a {
+    color: inherit;
+}
+
+section {
+    padding: clamp(4rem, 9vw, 7.5rem)
+    max(1.25rem, calc((100% - 1080px)/2));
+}
+
+/* HERO */
+
+.hero {
+    min-height: 92vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 5rem max(1.25rem, calc((100% - 1080px)/2)) 3rem;
+    background: radial-gradient(
+        ellipse at 75% 18%,
+        #f5a45b 0%,
+        #d66b2b 28%,
+        var(--orange) 54%,
+        var(--deep) 100%
+    );
+    color: #fff7ec;
+    overflow: hidden;
+}
+
+.hero:before {
+    content: "";
+    position: absolute;
+    width: 55vw;
+    height: 55vw;
+    min-width: 380px;
+    min-height: 380px;
+    border: 1px solid #fff4;
+    border-radius: 50%;
+    right: -8%;
+    top: -10%;
+    box-shadow: 0 0 0 50px #fff1, 0 0 0 100px #fff1;
+}
+
+.hero:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #0000 25%, #4a1b0c66 100%);
+    pointer-events: none;
+}
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+nav {
+    position: absolute !important;
+    top: 1.5rem;
+    right: max(1.25rem, calc((100% - 1080px)/2));
+    display: flex;
+    gap: 1.25rem;
+    font-size: .95rem;
+}
+
+nav a {
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 4px;
+}
+
+nav a:hover {
+    border-color: #fff;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    font-size: .8rem;
+    font-weight: 700;
+    opacity: .85;
+}
+
+h1 {
+    font-size: clamp(3.4rem, 13vw, 9.5rem);
+    margin: .5rem 0 0;
+    font-weight: 800;
+    letter-spacing: -.065em;
+    max-width: 950px;
+}
+
+.hero .intro {
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    max-width: 34ch;
+    margin: 1rem 0 2.5rem;
+}
+
+dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.1rem 3rem;
+    margin: 0;
+    border-top: 1px solid #fff6;
+    padding-top: 1.25rem;
+}
+
+dt {
+    font: 800 1.35rem/1.2 "Bricolage Grotesque", sans-serif;
+}
+
+dd {
+    margin: .25rem 0 0;
+    opacity: .8;
+}
+
+/* ABOUT */
+
+.two {
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    align-items: start;
+}
+
+.photo {
+    aspect-ratio: 4/5;
+    max-width: 380px;
+    border-radius: 190px 190px 10px 10px;
+    background: linear-gradient(145deg, #f1dfc4, #c99e72);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.photo:before {
+    content: "N";
+    font: 800 clamp(8rem, 20vw, 15rem)/1 "Bricolage Grotesque", sans-serif;
+    color: #8f320833;
+}
+
+.photo small {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+    text-align: center;
+    color: #65432b;
+    font: 600 .8rem "Bricolage Grotesque", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: 1rem 0;
+}
+
+.tags span {
+    border: 1px solid #8b6c524d;
+    border-radius: 99px;
+    padding: .3rem .8rem;
+    font: 500 .85rem "Bricolage Grotesque", sans-serif;
+}
+
+/* EXPERIENCE */
+
+.exp {
+    background: var(--sand);
+}
+
+.timeline {
+    border-left: 2px solid #c2501a;
+    margin: 2rem 0 0 5px;
+}
+
+.item {
+    padding: 0 0 2.2rem 1.5rem;
+    position: relative;
+}
+
+.item:before {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--orange);
+    border-radius: 50%;
+    left: -6px;
+    top: 7px;
+}
+
+.item p {
+    max-width: 65ch;
+    margin: .4rem 0;
+}
+
+/* PROJECTS */
+
+.dark {
+    background: var(--coal);
+    color: var(--cream);
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+}
+
+.project {
+    border: 1px solid #f7efe226;
+    border-radius: 12px;
+    padding: 1.2rem;
+    transition: transform .2s, border-color .2s;
+}
+
+.project:hover {
+    transform: translateY(-5px);
+    border-color: #f7efe277;
+}
+
+.cover {
+    height: 180px;
+    border-radius: 8px;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: flex-end;
+    padding: 1rem;
+    font: 800 2.2rem "Bricolage Grotesque", sans-serif;
+    color: #fff7ec;
+    overflow: hidden;
+}
+
+.c1 {
+    background: repeating-linear-gradient(
+        135deg,
+        #0000 0 22px,
+        #0003 22px 44px
+    ), var(--orange);
+}
+
+.c2 {
+    background: radial-gradient(
+        circle at 80% 20%,
+        #e4d0ae 0 45px,
+        #0000 46px 70px,
+        #e4d0ae55 71px 90px,
+        #0000 91px
+    ), #8f3208;
+}
+
+.c3 {
+    background:
+        linear-gradient(#fff2 2px, #0000 2px) 0 0/30px 30px,
+        linear-gradient(90deg, #fff2 2px, #0000 2px) 0 0/30px 30px,
+        #6b5a45;
+}
+
+/* CONTACT */
+
+.contact {
+    border-top: 1px solid #f7efe233;
+}
+
+.mail {
+    font: 800 clamp(1.3rem, 5vw, 2.6rem) "Bricolage Grotesque", sans-serif;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+
+.mail:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--orange);
+}
+
+footer {
+    padding: 1.5rem max(1.25rem, calc((100% - 1080px)/2));
+    background: var(--coal);
+    color: #bfb3a6;
+    font: 500 .8rem "Bricolage Grotesque", sans-serif;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    nav {
+        left: 1.25rem;
+        right: 1.25rem;
+        justify-content: space-between;
+        gap: .6rem;
+        font-size: .82rem;
+    }
+
+    .hero {
+        min-height: 85vh;
+    }
+
+    dl {
+        gap: 1rem 1.5rem;
+    }
+
+    .photo {
+        max-width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .project {
+        transition: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+
+<nav aria-label="Main navigation">
+<a href="#about">About</a>
+<a href="#experience">Experience</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<p class="eyebrow">Portfolio · 2026—2030</p>
+
+<h1>Niranjana<br>V S</h1>
+
+<p class="intro">
+AI and Data Science student, curious about new technology and building solutions to real problems.
+</p>
+
+<dl>
+<div>
+<dt>2026–2030</dt>
+<dd>B.Tech · First year</dd>
+</div>
+
+<div>
+<dt>Hosur</dt>
+<dd>Tamil Nadu</dd>
+</div>
+
+<div>
+<dt>AI &amp; DS</dt>
+<dd>Focus area</dd>
+</div>
+</dl>
+
+</header>
+
+<section id="about" class="two">
+
+<div class="photo" role="img" aria-label="Portrait placeholder">
+<small>Replace with your portrait photo</small>
+</div>
+
+<div>
+
+<p class="eyebrow">A little about me</p>
+
+<h2>Curious mind.<br>Creative approach.</h2>
+
+<p>
+I’m a first-year B.Tech student in Artificial Intelligence and Data Science at KPR Institute of Engineering and Technology, Coimbatore. I enjoy working in teams on technology-based ideas, from understanding the problem to researching and presenting a solution.
+</p>
+
+<p>
+Away from code, I love music and singing, dance, and travelling to new places.
+</p>
+
+<h3>Strengths</h3>
+
+<div class="tags">
+<span>Ownership &amp; initiative</span>
+<span>Attention to detail</span>
+<span>Problem solving</span>
+<span>Team collaboration</span>
+<span>Adaptability</span>
+<span>Persistence</span>
+<span>Presentation &amp; communication</span>
+</div>
+
+<h3>Languages</h3>
+
+<p>
+Tamil (native/fluent), English (proficient), Hindi (certified, limited conversation)
+</p>
+
+</div>
+</section>
+
+<section id="experience" class="exp">
+
+<p class="eyebrow">My journey so far</p>
+
+<h2>Experience &amp; education</h2>
+
+<div class="timeline">
+
+<div class="item">
+<h3>FUSION 2026 · 24-hour hardware hackathon</h3>
+<p>Participant. Theme 8: Industrial Automation and Robotics.</p>
+<div class="tags">
+<span>Hardware</span>
+<span>Automation</span>
+<span>Robotics</span>
+</div>
+</div>
+
+<div class="item">
+<h3>Smart India Hackathon</h3>
+<p>Participant. Collaborating in a student team on a technology-based solution to a real-world problem.</p>
+<div class="tags">
+<span>Research</span>
+<span>Ideation</span>
+<span>Teamwork</span>
+</div>
+</div>
+
+<div class="item">
+<h3>College Project Expo</h3>
+<p>Participant in a college-level project exhibition as part of a student team.</p>
+<div class="tags">
+<span>Presentation</span>
+</div>
+</div>
+
+<div class="item">
+<h3>VIT Workshop</h3>
+<p>Attended and received a certificate.</p>
+</div>
+
+<div class="item">
+<h3>KPR Institute of Engineering and Technology</h3>
+<p>B.Tech, Artificial Intelligence and Data Science · 2026–2030</p>
+</div>
+
+<div class="item">
+<h3>Sri Chaitanya Techno School</h3>
+<p>Higher secondary · 78.8% (394/500)</p>
+</div>
+
+<div class="item">
+<h3>The Ashok Leyland School</h3>
+<p>Secondary · 87% (435/500)</p>
+</div>
+
+</div>
+
+<h3>Hindi certification</h3>
+
+<p>
+Dakshina Bharat Hindi Prachar Sabha: Parichaya, Prathmic, Madhyama, Rashtrabasha, Praveshika, Visharad and Praveen (both Poorvardh and Uttarardh).
+</p>
+
+</section>
+
+<section id="projects" class="dark">
+
+<p class="eyebrow">Learning by doing</p>
+
+<h2>Projects &amp; participation</h2>
+
+<div class="project-grid">
+
+<article class="project">
+
+<div class="cover c1">FUSION 2026</div>
+
+<h3>Hardware hackathon</h3>
+
+<p>
+A 24-hour build event under the Industrial Automation and Robotics theme.
+</p>
+
+<div class="tags">
+<span>Hardware</span>
+<span>Robotics</span>
+</div>
+
+</article>
+
+<article class="project">
+
+<div class="cover c2">SIH</div>
+
+<h3>Smart India Hackathon</h3>
+
+<p>
+Team work on understanding a real-world problem and developing an idea to solve it.
+</p>
+
+<div class="tags">
+<span>Software</span>
+<span>Research</span>
+</div>
+
+</article>
+
+<article class="project">
+
+<div class="cover c3">Expo</div>
+
+<h3>College Project Expo</h3>
+
+<p>
+A student team entry in a college-level project exhibition.
+</p>
+
+<div class="tags">
+<span>Teamwork</span>
+<span>Presentation</span>
+</div>
+
+</article>
+
+</div>
+</section>
+
+<section id="contact" class="dark contact">
+
+<p class="eyebrow">Have an idea?</p>
+
+<h2>Let’s build<br>something.</h2>
+
+<p>
+I’m keen to learn, collaborate and take on new challenges.
+</p>
+
+<a class="mail" href="mailto:niranjanasr20@gmail.com">
+niranjanasr20@gmail.com
+</a>
+
+<p>
+<a href="tel:+919342211500">+91 93422 11500</a>
+</p>
+
+</section>
+
+<footer>
+© 2026 Niranjana V S · AI &amp; Data Science
+</footer>
+
+</body>
+</html>
